@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Disease Detection | AI-Powered Leaf Analysis</title>
+  <meta name="description" content="Detect plant leaf diseases instantly from a photo using a ResNet18 deep learning model.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1><span class="logo-icon">🌿</span> Plant Disease Detection</h1>
+      <p class="subtitle">Instantly identify plant leaf diseases from a photo using a deep learning model (ResNet18)</p>
+    </header>
+
+    <main>
+      <div class="notice">
+        ⚠️ Best results with a single leaf photographed against a plain background. The model was trained on lab-style images and may be unreliable on field photos with soil, multiple leaves, or cluttered backgrounds.
+      </div>
+
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="upload-icon">📷</div>
+        <p class="upload-title">Upload a leaf image</p>
+        <p class="upload-text">Click to browse or drag and drop a file here<br>Supports JPG, PNG, WEBP</p>
+      </div>
+
+      <img id="preview" class="preview" alt="Selected leaf preview">
+
+      <button class="btn" id="analyzeBtn" disabled>
+        🔍 Analyze Image
+      </button>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Analyzing image...</p>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-header">
+          <div class="result-icon" id="resultIcon"></div>
+          <div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+          </div>
+          <span class="badge" id="resultBadge"></span>
+        </div>
+        <p class="top3-label">Top 3 Predictions</p>
+        <div id="predictions"></div>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Built with PyTorch (ResNet18) &middot; Flask &middot; Vanilla JS</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

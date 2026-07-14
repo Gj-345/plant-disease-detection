@@ -1,0 +1,15 @@
+# Virtual environment
+venv312/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset (large, publicly available — see README for source)
+data/
+
+# OS/editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,203 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 0%, #16233f 0%, #0f172a 45%, #0b1120 100%);
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.container { max-width: 700px; width: 100%; }
+
+.page-header { margin-bottom: 2rem; }
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.logo-icon { filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.45)); }
+
+.subtitle {
+  color: #94a3b8;
+  text-align: center;
+  font-size: 0.9rem;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.page-footer {
+  text-align: center;
+  color: #475569;
+  font-size: 0.78rem;
+  margin-top: 2.5rem;
+}
+
+/* Notice */
+.notice {
+  background: #2a1f0d;
+  border: 1px solid #4a3a12;
+  color: #fbbf24;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+/* Upload Area */
+.upload-area {
+  border: 2px dashed #334155;
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #1e293b;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: #3b82f6;
+  background: #1e3a5f;
+  transform: translateY(-1px);
+}
+
+.upload-area input { display: none; }
+
+.upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+.upload-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.upload-text { color: #94a3b8; font-size: 0.9rem; }
+
+/* Preview */
+.preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+}
+
+.btn:hover:not(:disabled) { background: #16a34a; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { background: #374151; cursor: not-allowed; box-shadow: none; }
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #94a3b8;
+  display: none;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #334155;
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Result */
+.result {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  display: none;
+  border: 1px solid #263349;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.result-icon { font-size: 2.5rem; }
+.result-title { font-size: 1.2rem; font-weight: 700; }
+.result-subtitle { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
+
+.top3-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.badge-healthy { background: #052e16; color: #86efac; }
+.badge-disease { background: #450a0a; color: #fca5a5; }
+
+/* Prediction bars */
+.prediction-item { margin-bottom: 12px; }
+
+.prediction-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.prediction-name { color: #e2e8f0; }
+.prediction-pct { font-weight: 600; }
+
+.confidence-bar-wrap {
+  background: #0f172a;
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.confidence-bar {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.5s ease;
+}
