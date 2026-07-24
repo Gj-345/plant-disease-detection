@@ -14,8 +14,9 @@ A full-stack deep learning application that detects plant leaf diseases from a p
 
 ## Results
 
-- **99.54%** best validation accuracy after ~27 epochs (see chart above)
+- **96.55%** accuracy on a held-out test set never used for training or model selection (96.74% best validation accuracy, see chart above)
 - 15 disease/health classes across 3 plant species
+- Evaluated with a proper stratified 70/15/15 train/val/test split — the test set is touched exactly once, after training, for an unbiased final number
 
 ## Tech Stack
 
@@ -55,8 +56,9 @@ plant-disease/
 - **Fine-tuning strategy:** freeze all layers, then unfreeze `layer3`, `layer4`, and a custom classifier head
 - **Classifier head:** `Dropout → Linear(512→256) → ReLU → BatchNorm → Dropout → Linear(256→num_classes)`
 - **Class imbalance:** handled with a `WeightedRandomSampler`
-- **Augmentation:** random crop, horizontal/vertical flip, rotation, color jitter, grayscale
-- **Training:** Adam optimizer, `ReduceLROnPlateau` scheduler, early stopping (patience = 8)
+- **Augmentation:** random crop, horizontal/vertical flip, rotation, color jitter, grayscale (train split only — val/test use a separate, non-augmented `ImageFolder` instance so transforms can never leak between splits)
+- **Data split:** stratified 70/15/15 train/val/test, split per class so each split keeps the original class proportions
+- **Training:** Adam optimizer, `ReduceLROnPlateau` scheduler, early stopping (patience = 8), best checkpoint reloaded before final test evaluation
 
 ### Detected Classes
 
